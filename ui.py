@@ -1,5 +1,5 @@
 def show_menu():
-    print("\n1. Add friend")
+    print("1. Add friend")
     print("2. Add expense")
     print("3. Show expenses")
     print("4. Show balances")
@@ -18,3 +18,6 @@ def get_friend_name():
 
 def show_error(message):
     print(f"Error: {message}")
+
+def print_expend(total):
+    print(f"Total Expend {total}")    
