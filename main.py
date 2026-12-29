@@ -20,7 +20,10 @@ def main():
         elif choice == "1":
             try :
                 name = get_friend_name().strip()
+                
                 add_friend(list_name,name)
+                
+                    
             except ValueError as error:
                 show_error(error)
 
@@ -53,6 +56,13 @@ def main():
                 print(f"removed: {removed} ")
             except ValueError as error:
                 show_error(error)
+
+        elif choice == "6":
+            if not list_name:
+                show_error("No friends in the trip")
+            else:
+                payments = trip.calc_settle(list_name, list_expend)
+                print_settle(payments)
 
  
 if __name__ == "__main__":

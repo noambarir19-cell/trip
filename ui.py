@@ -14,18 +14,26 @@ def get_choice():
 
 
 def get_friend_name():
-    return input("Name: ").lower()
+    name = input("Name: ")
+    while not name.isalpha():
+        print("enter only name")
+        name = input("Name: ")
+    
+    return name.lower().strip()
 
 
 def show_error(message):
+    
     print(f"Error: {message}")
 
 
 def print_expend(total,list_expend):
-    print(f"Total Expend {total}")    
+    print(f"Total Expend {total}") 
+    c=1   
 
     for exp in list_expend :
-        print(f"{exp["name"]}: {exp["amount"]} ({exp["paid_by"]})")
+        print(f"{c}. {exp["name"]}: {exp["amount"]} ({exp["paid_by"]})")
+        c+=1
 
 def get_what_to_pop():
     while True:
@@ -45,6 +53,13 @@ def print_balances(balances):
         else:
             print(f"{name} is settled")
 
+
+def print_settle(payments):
+    if not payments:
+        print("Everyone is settled")
+        return
+    for payment in payments:
+        print(f"{payment['from']} pays to {payment['to']} {payment['amount']:.2f}")
 
 
 
