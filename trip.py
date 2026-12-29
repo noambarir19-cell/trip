@@ -3,14 +3,14 @@ from ui import *
 def calc_expense(list_expend):
     total = 0
     for expense in list_expend:
-        total += expense["expend"]
+        total += expense["amount"]
     return total
 
 def add_friend(list_name:list,name:str):
     
     if name == "":
         raise ValueError("Name is empty")
-    list_name.append(name)
+    
     for friend in list_name:
         if friend.lower() == name.lower():
             raise ValueError(f"{name} is already in the trip")
