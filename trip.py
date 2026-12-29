@@ -66,3 +66,18 @@ def calc_balances(list_name, list_expend):
         balances[name] = paid-share
     return balances
 
+
+def calc_settle(list_name, list_expend):
+    balances = calc_balances(list_name,list_expend)
+    payments = []
+    for name in list_name:
+        while balances[name] <0 :
+            for other in list_name :
+                if balances[other] >0:
+                        amount = min(-balances[name], balances[other])
+                        payments.append({"from": name, "to": other, "amount": amount})
+                        balances[name] += amount
+                        balances[other] -= amount
+                        break
+    return payments
+
