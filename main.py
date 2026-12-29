@@ -30,20 +30,17 @@ def main():
                 name = input("For what? ")
                 amount = float(input("Amount: "))
 
-                add_expense(
-                    list_name,
-                    list_expend,
-                    paid_by,
-                    name,
-                    amount
-          elif choice == "3":
-            total = trip.calc_expense(trip.list_expend)
+                add_expense( list_name,list_expend,paid_by,name,amount)
+                   
+            except ValueError as error:
+                 print(f"Error: {error}")
+                
+        elif choice == "3":
+            total = trip.calc_expense(list_expend)
             print_expend(total)
                
 
-            except ValueError as error:
-                print(f"Error: {error}")
-
+           
     
 
 
