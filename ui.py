@@ -8,29 +8,22 @@ def show_menu():
     print("6. Settle up")
     print("0. Exit")
 
-
 def get_choice():
     return input("Choose: ")
-
 
 def get_friend_name():
     name = input("Name: ")
     while not name.isalpha():
         print("enter only name")
         name = input("Name: ")
-    
     return name.lower().strip()
-
-
-def show_error(message):
     
+def show_error(message):  
     print(f"Error: {message}")
-
 
 def print_expend(total,list_expend):
     print(f"Total Expend {total}") 
     c=1   
-
     for exp in list_expend :
         print(f"{c}. {exp["name"]}: {exp["amount"]} ({exp["paid_by"]})")
         c+=1
@@ -43,7 +36,6 @@ def get_what_to_pop():
         except ValueError:
             print("Please enter a whole number")
 
-
 def print_balances(balances):
     for name, balance in balances.items():
         if balance > 0:
@@ -52,7 +44,6 @@ def print_balances(balances):
             print(f"{name} owes {-balance:.2f}")
         else:
             print(f"{name} is settled")
-
 
 def print_settle(payments):
     if not payments:
