@@ -37,7 +37,7 @@ def main():
                 
         elif choice == "3":
             total = trip.calc_expense(list_expend)
-            print_expend(total)
+            print_expend(total, list_expend)
 
         elif choice == "4":
             if not list_name:
@@ -51,8 +51,8 @@ def main():
                 choice = get_what_to_pop()
                 removed = pop_expend(list_expend,choice)
                 print(f"removed: {removed} ")
-            except  ValueError :
-                print("Error: only numbers")
+            except ValueError as error:
+                show_error(error)
 
  
 if __name__ == "__main__":
