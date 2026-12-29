@@ -45,13 +45,15 @@ def main():
             else:
                 balances = trip.calc_balances(list_name, list_expend)
                 print_balances(balances)
-               
 
-           
-    
+        elif choice == "5":
+            try:
+                choice = get_what_to_pop()
+                removed = pop_expend(list_expend,choice)
+                print(f"removed: {removed} ")
+            except  ValueError :
+                print("Error: only numbers")
 
-
-
-
+ 
 if __name__ == "__main__":
     main()      

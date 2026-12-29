@@ -1,3 +1,4 @@
+
 def show_menu():
     print("1. Add friend")
     print("2. Add expense")
@@ -20,8 +21,16 @@ def show_error(message):
     print(f"Error: {message}")
 
 
-def print_expend(total):
+def print_expend(total,list_expend):
     print(f"Total Expend {total}")    
+
+    for exp in list_expend :
+        print(f"{exp["name"]}: {exp["amount"]} ({exp["paid_by"]})")
+
+def get_what_to_pop():
+    
+    return int(input("Expense number: "))
+   
 
 def print_balances(balances):
     for name, balance in balances.items():
@@ -31,6 +40,7 @@ def print_balances(balances):
             print(f"{name} owes {-balance:.2f}")
         else:
             print(f"{name} is settled")
+
 
 
 

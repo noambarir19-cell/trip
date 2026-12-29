@@ -6,6 +6,12 @@ def calc_expense(list_expend):
         total += expense["amount"]
     return total
 
+   
+
+
+
+
+
 def add_friend(list_name:list,name:str):
     
     if name == "":
@@ -38,6 +44,16 @@ def add_expense(list_name, list_expend, paid_by, name, amount):
 
     list_expend.append(expense)
 
+
+def pop_expend(list_expend,choice):
+    
+    if choice < 1 or choice > len(list_expend):
+         raise ValueError(f"There is no expense number{choice}")
+
+    removed = list_expend.pop(choice-1)
+    return removed["name"]
+   
+
 def calc_balances(list_name, list_expend):
     total = calc_expense(list_expend)
     share = total / len(list_name)
@@ -49,3 +65,4 @@ def calc_balances(list_name, list_expend):
                paid += expense["amount"]
         balances[name] = paid-share
     return balances
+
