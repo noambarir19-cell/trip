@@ -26,7 +26,11 @@ def print_expend(total,list_expend):
     for exp in list_expend :
         print(f"{exp["name"]}: {exp["amount"]} ({exp["paid_by"]})")
 
-
+def get_what_to_pop():
+    
+    return int(input("Expense number: "))
+   
+        
 
 
 

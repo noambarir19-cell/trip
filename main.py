@@ -40,7 +40,14 @@ def main():
             print_expend(total,list_expend)
                
 
-           
+        elif choice == "5":
+            try:
+                choice = get_what_to_pop()
+                removed = pop_expend(list_expend,choice)
+                print(f"removed: {removed} ")
+            except  ValueError :
+                print("Error: only numbers")
+
     
 
 
