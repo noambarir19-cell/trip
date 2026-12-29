@@ -28,9 +28,13 @@ def print_expend(total,list_expend):
         print(f"{exp["name"]}: {exp["amount"]} ({exp["paid_by"]})")
 
 def get_what_to_pop():
-    
-    return int(input("Expense number: "))
-   
+    while True:
+        number= input("Expense number: ")
+        try:
+            return int(number)
+        except ValueError:
+            print("Please enter a whole number")
+
 
 def print_balances(balances):
     for name, balance in balances.items():
