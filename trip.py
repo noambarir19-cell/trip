@@ -1,4 +1,11 @@
 from ui import *
+
+def calc_expense(list_expend):
+    total = 0
+    for expense in list_expend:
+        total += expense["expend"]
+    return total
+
 def add_friend(list_name:list,name:str):
     
     if name == "":
@@ -30,3 +37,4 @@ def add_expense(list_name, list_expend, paid_by, name, amount):
     }
 
     list_expend.append(expense)
+

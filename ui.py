@@ -1,5 +1,5 @@
 def show_menu():
-    print("\n1. Add friend")
+    print("1. Add friend")
     print("2. Add expense")
     print("3. Show expenses")
     print("4. Show balances")
@@ -20,9 +20,14 @@ def show_error(message):
     print(f"Error: {message}")
 
 
+def print_expend(total):
+    print(f"Total Expend {total}")    
+
+
 def get_expense_details():
     paid_by = input("Who paid? ")
     name = input("For what? ")
     amount = input("Amount: ")
 
     return paid_by, name, amount
+

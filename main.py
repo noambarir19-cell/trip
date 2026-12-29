@@ -1,3 +1,4 @@
+import trip
 from ui import *
 from trip import *
 
@@ -7,6 +8,12 @@ def main():
     while True :
         show_menu()
         choice = get_choice()
+
+        
+            
+        
+       
+
         if choice == "0":
             print("Goodbye!")
             break
@@ -29,12 +36,16 @@ def main():
                     paid_by,
                     name,
                     amount
-                )
+          elif choice == "3":
+            total = trip.calc_expense(trip.list_expend)
+            print_expend(total)
+               
 
             except ValueError as error:
                 print(f"Error: {error}")
 
     
+
 
 
 
