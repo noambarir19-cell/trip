@@ -6,6 +6,12 @@ def calc_expense(list_expend):
         total += expense["amount"]
     return total
 
+   
+
+
+
+
+
 def add_friend(list_name:list,name:str):
     
     if name == "":

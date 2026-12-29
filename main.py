@@ -26,7 +26,7 @@ def main():
 
         elif choice == "2":
             try:
-                paid_by = input("Who paid? ")
+                paid_by = input("Who paid? ").lower()
                 name = input("For what? ")
                 amount = float(input("Amount: "))
 
@@ -37,7 +37,7 @@ def main():
                 
         elif choice == "3":
             total = trip.calc_expense(list_expend)
-            print_expend(total)
+            print_expend(total,list_expend)
                
 
            

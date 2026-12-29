@@ -1,3 +1,4 @@
+
 def show_menu():
     print("1. Add friend")
     print("2. Add expense")
@@ -13,15 +14,18 @@ def get_choice():
 
 
 def get_friend_name():
-    return input("Name: ")
+    return input("Name: ").lower()
 
 
 def show_error(message):
     print(f"Error: {message}")
 
 
-def print_expend(total):
+def print_expend(total,list_expend):
     print(f"Total Expend {total}")    
+    for exp in list_expend :
+        print(f"{exp["name"]}: {exp["amount"]} ({exp["paid_by"]})")
+
 
 
 
