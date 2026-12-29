@@ -1,0 +1,32 @@
+from ui import *
+def add_friend(list_name:list,name:str):
+    
+    if name == "":
+        raise ValueError("Name is empty")
+    list_name.append(name)
+    for friend in list_name:
+        if friend.lower() == name.lower():
+            raise ValueError(f"{name} is already in the trip")
+    list_name.append(name)
+
+def add_expense(list_name, list_expend, paid_by, name, amount):
+
+    if len(list_name) == 0:
+        raise ValueError("No friends in the trip")
+
+    if paid_by not in list_name:
+        raise ValueError(f"{paid_by} is not in the trip")
+
+    if name.strip() == "":
+        raise ValueError("Expense name is empty")
+
+    if amount <= 0:
+        raise ValueError("Amount must be positive")
+
+    expense = {
+        "name": name,
+        "amount": amount,
+        "paid_by": paid_by
+    }
+
+    list_expend.append(expense)
