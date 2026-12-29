@@ -37,8 +37,14 @@ def main():
                 
         elif choice == "3":
             total = trip.calc_expense(list_expend)
-            print_expend(total,list_expend)
-               
+            print_expend(total)
+
+        elif choice == "4":
+            if not list_name:
+                show_error("No friends in the trip")
+            else:
+                balances = trip.calc_balances(list_name, list_expend)
+                print_balances(balances)
 
         elif choice == "5":
             try:
@@ -48,10 +54,6 @@ def main():
             except  ValueError :
                 print("Error: only numbers")
 
-    
-
-
-
-
+ 
 if __name__ == "__main__":
     main()      

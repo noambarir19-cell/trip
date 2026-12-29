@@ -44,6 +44,7 @@ def add_expense(list_name, list_expend, paid_by, name, amount):
 
     list_expend.append(expense)
 
+
 def pop_expend(list_expend,choice):
     
     if choice < 1 or choice > len(list_expend):
@@ -52,3 +53,16 @@ def pop_expend(list_expend,choice):
     removed = list_expend.pop(choice-1)
     return removed["name"]
    
+
+def calc_balances(list_name, list_expend):
+    total = calc_expense(list_expend)
+    share = total / len(list_name)
+    balances = {}
+    for name in list_name :
+        paid =0
+        for expense in list_expend:
+           if name == expense["paid_by"] :
+               paid += expense["amount"]
+        balances[name] = paid-share
+    return balances
+
