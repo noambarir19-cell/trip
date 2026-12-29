@@ -103,12 +103,11 @@ The user can type anything — the program answers with a clear
 message and keeps running. For example:
 
 ```text
-Choose: 2
-Error: No friends in the trip
-
 Choose: 1
 Name: Avi
-Error: Avi is already in the trip
+Choose: 1
+Name: Avi
+Error: avi is already in the trip
 
 Choose: 2
 Who paid? Moshe
@@ -122,8 +121,6 @@ Please enter a whole number
 Expense number: 9
 Error: There is no expense number 9
 
-Choose: 9
-Error: Invalid choice
 ```
 
 Bad input never changes the data.
