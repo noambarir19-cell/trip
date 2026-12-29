@@ -19,5 +19,15 @@ def get_friend_name():
 def show_error(message):
     print(f"Error: {message}")
 
+
 def print_expend(total):
     print(f"Total Expend {total}")    
+
+
+def get_expense_details():
+    paid_by = input("Who paid? ")
+    name = input("For what? ")
+    amount = input("Amount: ")
+
+    return paid_by, name, amount
+
