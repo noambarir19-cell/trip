@@ -48,7 +48,7 @@ def add_expense(list_name, list_expend, paid_by, name, amount):
 def pop_expend(list_expend,choice):
     
     if choice < 1 or choice > len(list_expend):
-         raise ValueError(f"There is no expense number{choice}")
+         raise ValueError(f"There is no expense number {choice}")
 
     removed = list_expend.pop(choice-1)
     return removed["name"]
