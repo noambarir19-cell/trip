@@ -26,7 +26,7 @@ def main():
 
         elif choice == "2":
             try:
-                paid_by = input("Who paid? ")
+                paid_by = input("Who paid? ").lower()
                 name = input("For what? ")
                 amount = float(input("Amount: "))
 
@@ -38,6 +38,13 @@ def main():
         elif choice == "3":
             total = trip.calc_expense(list_expend)
             print_expend(total)
+
+        elif choice == "4":
+            if not list_name:
+                show_error("No friends in the trip")
+            else:
+                balances = trip.calc_balances(list_name, list_expend)
+                print_balances(balances)
                
 
            

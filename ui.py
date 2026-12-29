@@ -13,7 +13,7 @@ def get_choice():
 
 
 def get_friend_name():
-    return input("Name: ")
+    return input("Name: ").lower()
 
 
 def show_error(message):
@@ -22,6 +22,15 @@ def show_error(message):
 
 def print_expend(total):
     print(f"Total Expend {total}")    
+
+def print_balances(balances):
+    for name, balance in balances.items():
+        if balance > 0:
+            print(f"{name} gets {balance:.2f}")
+        elif balance < 0:
+            print(f"{name} owes {-balance:.2f}")
+        else:
+            print(f"{name} is settled")
 
 
 
